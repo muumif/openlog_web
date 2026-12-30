@@ -1,0 +1,60 @@
+# Builds the site and publishes it on GitHub Pages. The build reads the
+# logger's docs from muumif/openlog and asks GitHub for the newest
+# releases, so it runs on every push here, after every OpenLog release
+# (the release workflow sends "openlog-release"), and once a day to pick
+# up doc changes in the logger.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [openlog-release]
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: Website
+      - uses: actions/checkout@v5
+        with:
+          repository: muumif/openlog
+          path: Client
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Website/package-lock.json
+      - run: npm ci
+        working-directory: Website
+      - run: npm run build
+        working-directory: Website
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # for the releases lookup's rate limit
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: Website/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

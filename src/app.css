@@ -1,0 +1,179 @@
+/* OpenLog's colours, from the desktop theme (internal/ui/desktop/theme.go).
+   Like the app, the site is always dark. */
+:root {
+	--bg: #1b212b;
+	--panel: #242c38;
+	--header: #222a36;
+	--input: #2a3341;
+	--button: #2e3847;
+	--border: #3a4555;
+	--input-border: #4b586c;
+	--text: #ecf0f6;
+	--muted: #95a1b3;
+	--primary: #4da8ff;
+	--on-primary: #0b1422;
+	--hover: rgba(90, 180, 255, 0.15);
+	--selection: rgba(61, 139, 253, 0.38);
+	--success: #5ce07a;
+	--warning: #ffb84d;
+	--error: #ff6b6b;
+	--frame: #2b5c96;
+
+	--mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	--sans: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, sans-serif;
+	--radius: 6px;
+	--width: 1040px;
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: 1rem;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 16px/1.6 var(--sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--selection);
+}
+
+a {
+	color: var(--primary);
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: underline;
+}
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	line-height: 1.25;
+	margin: 1.8em 0 0.6em;
+	font-weight: 600;
+}
+h1 {
+	font-size: 2rem;
+	margin-top: 0;
+}
+h2 {
+	font-size: 1.5rem;
+}
+h3 {
+	font-size: 1.2rem;
+}
+h4 {
+	font-size: 1.05rem;
+}
+h5 {
+	font-size: 0.95rem;
+	color: var(--muted);
+}
+
+p,
+ul,
+ol,
+table,
+pre {
+	margin: 0 0 1em;
+}
+ul,
+ol {
+	padding-left: 1.4em;
+}
+li + li {
+	margin-top: 0.25em;
+}
+
+code,
+kbd,
+pre {
+	font-family: var(--mono);
+	font-size: 0.88em;
+}
+code {
+	background: var(--input);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	padding: 0.05em 0.35em;
+	overflow-wrap: anywhere;
+}
+pre {
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 0.9em 1.1em;
+	overflow-x: auto;
+	line-height: 1.5;
+}
+pre code {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: 1em;
+	overflow-wrap: normal;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 0.92em;
+	display: block;
+	overflow-x: auto;
+}
+th,
+td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.45em 0.75em;
+	border-bottom: 1px solid var(--border);
+}
+td code {
+	overflow-wrap: normal;
+	white-space: nowrap;
+}
+th {
+	background: var(--input);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+blockquote {
+	margin: 0 0 1em;
+	padding: 0.6em 1em;
+	border-left: 3px solid var(--warning);
+	background: var(--panel);
+	border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--border);
+	margin: 2em 0;
+}
+
+.muted {
+	color: var(--muted);
+}
