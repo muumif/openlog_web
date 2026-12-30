@@ -42,7 +42,9 @@ and press Enter.
 | Alt+F | edit the last QSO |
 
 **Help → Keyboard and commands** lists every key and command, with a
-search box. On a Mac, Ctrl is the Control key and Alt is Option, and the
+search box. **Settings → Keyboard** changes the shortcut keys: click a
+box and press the new keys, for example when the desktop keeps Alt+F10
+for itself. On a Mac, Ctrl is the Control key and Alt is Option, and the
 F-keys need fn unless "Use F1, F2, etc. keys as standard function keys"
 is on in System Settings → Keyboard.
 
