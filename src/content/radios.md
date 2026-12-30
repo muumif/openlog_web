@@ -29,6 +29,38 @@ off, the `RECONNECT` command connects everything again.
 **Radio 2** is set up the same way, for SO2R. What to set for Yaesu and
 Icom radios is under [What each radio family can do](#what-each-radio-family-can-do).
 
+## Two radios: SO2R and SO2V
+
+Under **Settings → Radios… → Setup**, **Operating** chooses one radio,
+two radios (**SO2R**) or the two VFOs of radio 1 (**SO2V**). With two,
+each radio or VFO has its own entry line, **one above the other** or
+**side by side**. A line looks as it does with one radio, with its
+frequency and a small badge in front, **A** or **B**: filled on the line
+you are typing in, outlined in red on the line whose radio transmits.
+Each radio's mode is in the status bar.
+
+| Key | What it does |
+|---|---|
+| Ctrl+Left / Ctrl+Right | type in line 1 / line 2 |
+| `\` | type in the other line |
+| Ctrl+`\` | transmit on the other radio |
+| `` ` `` | hear both radios (stereo), or the one you type on |
+| Ctrl+Shift+R | dual CQ: CQ on one radio, then the other, until you type a call |
+
+A message goes out on the radio of its line; one still going out on the
+other radio stops first. For SO2R, an OTRSP controller (**Station
+accessories…**) switches the transmitter and what you hear; "Listen to
+the other radio while transmitting" gives you the other radio during a
+message, and each radio's band goes to its band outputs. In SO2V you
+hear the VFO of the line you type on, and the message's VFO transmits;
+stereo also listens to the other VFO where the radio can (dual watch, a
+sub receiver).
+
+The CQ repeat (Ctrl+R) stays on the line it was started from and waits
+while the other radio sends. **View → Band map 2** shows line 2's band;
+the band map then shows line 1's. In messages, `{radio}` is the line's
+radio and `{otherfreq}` the other line's frequency.
+
 ## Tested radios
 
 A radio missing from the table is untested, not unsupported: the radio
@@ -48,7 +80,8 @@ Under **Settings → CW and voice…**, choose the **Keyer**:
   port, speed and paddle mode.
 - **Serial port (DTR/RTS keying):** a simple keying interface. Choose
   which line keys and whether the other one switches PTT.
-- **Through radio 1 (CAT):** the radio sends the CW itself. See the table
+- **Through the radio (CAT):** the radio that transmits sends the CW
+  itself. See the table
   above for which radios can.
 
 The **voice keyer** plays `F1.wav` … `F12.wav` from a messages folder you
