@@ -1,15 +1,16 @@
 <script lang="ts">
 	import { page } from '#lib/links.ts';
+	import Meta from '#lib/components/Meta.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const u = $derived(data.upcoming);
 </script>
 
-<svelte:head>
-	<title>Release notes · OpenLog</title>
-	<meta name="description" content="What changed in each version of the OpenLog contest logger, and what is coming next." />
-</svelte:head>
+<Meta
+	title="Release notes · OpenLog"
+	description="What changed in each version of the OpenLog contest logger, and what is coming next."
+/>
 
 <h1>Release notes</h1>
 <p class="lead">What changed in each version of OpenLog, newest first.</p>

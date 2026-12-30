@@ -1,14 +1,12 @@
 <script lang="ts">
 	import { page } from '#lib/links.ts';
+	import Meta from '#lib/components/Meta.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Features · OpenLog</title>
-	<meta name="description" content="What the OpenLog contest logger can do, and what it can't yet." />
-</svelte:head>
+<Meta title="Features · OpenLog" description="What the OpenLog contest logger can do, and what it can't yet." />
 
 <h1>Features</h1>
 <p class="lead">

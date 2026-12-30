@@ -41,10 +41,16 @@ jobs:
           cache-dependency-path: Website/package-lock.json
       - run: npm ci
         working-directory: Website
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
         working-directory: Website
         env:
           GITHUB_TOKEN: ${{ github.token }} # for the releases lookup's rate limit
+          # The address the site is served at, for its canonical links,
+          # sitemap and link previews; it follows a custom domain once
+          # one is set in the repository's Pages settings.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: Website/build

@@ -4,7 +4,10 @@ declare global {
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		interface PageData {
+			/** The site's address, without a trailing slash: see lib/server/site.ts. */
+			site: string;
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}

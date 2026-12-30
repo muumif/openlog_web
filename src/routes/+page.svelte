@@ -2,20 +2,40 @@
 	import { asset } from '$app/paths';
 	import { page } from '#lib/links.ts';
 	import { REPO } from '#lib/repo.ts';
+	import Meta from '#lib/components/Meta.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const r = $derived(data.releases);
+
+	const description =
+		'OpenLog is a free and open source ham radio contest logger for Windows, macOS and Linux, with a multi-op network server.';
+
+	// What search engines show about the program itself, beside the page.
+	const app = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'SoftwareApplication',
+			name: 'OpenLog',
+			description,
+			url: `${data.site}/`,
+			image: `${data.site}/og.png`,
+			applicationCategory: 'UtilitiesApplication',
+			operatingSystem: 'Windows, macOS, Linux',
+			softwareVersion: r.stable?.version,
+			license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+			isAccessibleForFree: true,
+			offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+		}).replaceAll('<', '\\u003c')
+	);
 </script>
 
+<Meta title="OpenLog: a ham radio contest logger" {description} />
+
 <svelte:head>
-	<title>OpenLog: a ham radio contest logger</title>
-	<meta
-		name="description"
-		content="OpenLog is a free and open source ham radio contest logger for Windows, macOS and Linux, with a multi-op network server."
-	/>
+	{@html `<script type="application/ld+json">${app}</script>`}
 	<script src={asset('download.js')} defer></script>
 </svelte:head>
 

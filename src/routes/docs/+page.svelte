@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
+	import Meta from '#lib/components/Meta.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
+<Meta
+	title="Documentation · OpenLog"
+	description="Installing and using the OpenLog contest logger, setting up radios and the multi-op server, and contributing contests and code."
+/>
+
 <svelte:head>
-	<title>Documentation · OpenLog</title>
-	<meta
-		name="description"
-		content="Installing and using the OpenLog contest logger, setting up radios and the multi-op server, and contributing contests and code."
-	/>
 	<script src={asset('docs-toc.js')} defer></script>
 </svelte:head>
 
