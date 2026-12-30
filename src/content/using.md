@@ -38,7 +38,7 @@ and press Enter.
 | Esc | stop sending |
 | Ctrl+W or F11 | wipe the entry line (Ctrl+Z brings it back) |
 | Ctrl+Tab | switch between running (CQ) and search and pounce |
-| Alt+F9 / Alt+F10 | CW slower / faster |
+| Alt+F9 / Alt+F10 or Alt+PgDn / Alt+PgUp | CW slower / faster |
 | Alt+F | edit the last QSO |
 
 **Help → Keyboard and commands** lists every key and command, with a
